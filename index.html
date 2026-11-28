@@ -178,7 +178,7 @@ $('#imp').onclick=()=>{overwrite=false;$('#file').click()};
 $('#impu').onclick=()=>{overwrite=true;$('#file').click()};
 $('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
   r.onload=()=>{try{const d=JSON.parse(r.result);let n=0,u=0;
-    d.forEach(x=>{x={w:x.w||x.word,tr:x.tr||x.ru||'',kz:x.kz||x.kk||'',pos:x.pos||'',ex:x.ex||x.example||''};if(!x.w||!(x.tr||x.kz))return;||!(x.tr||x.kz))return;
+    d.forEach(x=>{x={w:x.w||x.word,tr:x.tr||x.ru||'',kz:x.kz||x.kk||'',pos:x.pos||'',ex:x.ex||x.example||''};if(!x.w||!(x.tr||x.kz))return;
       const y=words.find(y=>y.w.toLowerCase()===x.w.toLowerCase());
       if(y){['tr','kz','pos','ex'].forEach(k=>{if(x[k]&&(overwrite||!y[k])&&y[k]!==x[k]){y[k]=x[k];u++}})}
       else{words.push({id:Date.now()+Math.random(),w:x.w,tr:x.tr||'',kz:x.kz||'',pos:x.pos||'',ex:x.ex||'',box:1,added:today()});n++}});
